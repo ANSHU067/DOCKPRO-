@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "/Users/anshusonkar067/Desktop/DOCPRO/venv/bin/python",
+  "python.analysis.extraPaths": [
+    "./venv/lib/python3.13/site-packages"
+  ],
+  "python.analysis.indexing": true,
+  "python.analysis.useImportHeuristic": true,
+  "python.analysis.autoSearchPaths": true,
+  "python.analysis.diagnosticMode": "workspace"
+}

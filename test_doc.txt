@@ -1,0 +1,7 @@
+DOCPRO is a premium document search and chat platform.
+It uses ChromaDB for vector database storage of document embeddings.
+It uses sentence-transformers with the all-MiniLM-L6-v2 model for generating semantic document embeddings locally.
+It uses the Groq API to retrieve LLM streaming chat answers using llama-3.3-70b-versatile or llama-3.1-8b-instant models.
+The interface is designed with a premium, ChatGPT-inspired UI featuring dark/light modes and responsive document cards.
+The developer of Antigravity is the Google DeepMind team.
+The current year is 2026.

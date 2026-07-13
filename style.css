@@ -1,0 +1,717 @@
+/* Premium ChatGPT-inspired theme for DOCPRO */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Light/Dark Mode Palette Variables */
+.theme-dark {
+    --bg-color: #0A0F1D;
+    --sidebar-bg: #0D1224;
+    --card-bg: #141A30;
+    --accent-color: #10A37F;
+    --accent-hover: #0D8A6A;
+    --text-color: #F8FAFC;
+    --secondary-text: #64748B;
+    --border-color: #1E293B;
+    --danger-color: #EF4444;
+    --user-bubble-bg: #0d2524;
+    --user-bubble-text: #E6FFFA;
+    --assistant-bubble-bg: #141A30;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+}
+
+.theme-light {
+    --bg-color: #F8FAFC;
+    --sidebar-bg: #F1F5F9;
+    --card-bg: #FFFFFF;
+    --accent-color: #10A37F;
+    --accent-hover: #0D8A6A;
+    --text-color: #0F172A;
+    --secondary-text: #64748B;
+    --border-color: #E2E8F0;
+    --danger-color: #EF4444;
+    --user-bubble-bg: #E6FFFA;
+    --user-bubble-text: #0d2524;
+    --assistant-bubble-bg: #F1F5F9;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+/* Global Reset overrides */
+.stApp {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    font-family: var(--font-family) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+    color: var(--text-color) !important;
+}
+
+/* Style standard Streamlit header to be transparent and borderless, keeping sidebar collapse trigger visible */
+[data-testid="stHeader"] {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+    /* Allow clicks to pass through transparent header area */
+}
+
+/* Ensure header buttons (like the sidebar expand trigger) are clickable */
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] a {
+    pointer-events: auto !important;
+}
+
+/* Hide deploy button, settings menu, and status widgets in header and footer */
+[data-testid="stHeader"] [data-testid="stDeployButton"],
+[data-testid="stHeader"] [data-testid="stHeaderActionElements"],
+[data-testid="stHeader"] #MainMenu,
+footer {
+    display: none !important;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+
+/* Fix sidebar width when expanded to prevent resizing or layout shifting */
+[data-testid="stSidebar"][aria-expanded="true"] {
+    width: 100px !important;
+    min-width: 380px !important;
+    max-width: 600px !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--text-color) !important;
+}
+
+/* Sidebar Flex layout for footer anchoring */
+[data-testid="stSidebarUserContent"] {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100vh - 4rem) !important;
+}
+
+/* The last divider in the sidebar gets margin-top: auto to push it and subsequent items down */
+[data-testid="stSidebarUserContent"]>div:has(hr):last-of-type {
+    margin-top: auto !important;
+    padding-top: 16px !important;
+}
+
+/* Active conversation title styling */
+.active-chat-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--text-color) !important;
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    margin-bottom: 6px !important;
+}
+
+/* Make all sidebar buttons compact and uniform */
+[data-testid="stSidebar"] .stButton>button {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    height: 32px !important;
+    white-space: nowrap !important;
+}
+
+/* Styled Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-text);
+}
+
+/* Page Spacing Layout */
+[data-testid="stAppViewBlockContainer"] {
+    max-width: 1000px !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 7rem !important;
+}
+
+/* Top Nav Container */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 2rem;
+}
+
+.ready-pill,
+.settings-pill {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
+}
+
+.ready-pill .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+}
+
+.user-avatar-pill {
+    background-color: #2563EB;
+    color: white;
+    font-weight: 600;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Model Settings labels positioning inside Columns */
+.sidebar-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-top: 8px;
+}
+
+/* Streamlit message bubbles customizations using :has() selectors */
+[data-testid="stChatMessage"] {
+    animation: fadeIn 0.4s ease-out;
+    padding: 0 !important;
+    margin-bottom: 2.5rem !important;
+    /* vertical spacing between turns */
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    gap: 16px !important;
+    max-width: 100% !important;
+    position: relative !important;
+    /* For absolute positioned sub-elements */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* User Message row flex reverse */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]),
+[data-testid="stChatMessage"]:has(img[alt="user avatar"]) {
+    flex-direction: row-reverse !important;
+}
+
+/* Content bubble box styling */
+[data-testid="stChatMessageContent"] {
+    padding: 16px 20px !important;
+    box-shadow: var(--shadow) !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    position: relative !important;
+    min-width: 100px !important;
+}
+
+/* Assistant Message Bubble */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="stChatMessageContent"],
+[data-testid="stChatMessage"]:has(img[alt="assistant avatar"]) [data-testid="stChatMessageContent"] {
+    background-color: var(--assistant-bubble-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px 16px 16px 0px !important;
+    /* assistant tail */
+    margin-right: 12% !important;
+    /* leave space on the right */
+}
+
+/* User Message Bubble */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"],
+[data-testid="stChatMessage"]:has(img[alt="user avatar"]) [data-testid="stChatMessageContent"] {
+    background-color: var(--user-bubble-bg) !important;
+    color: var(--user-bubble-text) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px 16px 0px 16px !important;
+    /* user tail */
+    margin-left: 12% !important;
+    /* leave space on the left */
+}
+
+/* Mute/Force colors inside User bubble */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] p,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] span,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] li,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] code,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] pre,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"] a {
+    color: var(--user-bubble-text) !important;
+}
+
+/* Circular Avatar layouts */
+[data-testid="stChatMessageAvatar"] {
+    border-radius: 50% !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow) !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+}
+
+/* User avatar placeholder - hide emoji, show AS */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageAvatar"],
+[data-testid="stChatMessage"]:has(img[alt="user avatar"]) [data-testid="stChatMessageAvatar"] {
+    background-color: #2563EB !important;
+    color: transparent !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageAvatar"]::after,
+[data-testid="stChatMessage"]:has(img[alt="user avatar"]) [data-testid="stChatMessageAvatar"]::after {
+    content: "AS" !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    position: absolute !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Assistant avatar placeholder - green circle, white sparkle emoji */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="stChatMessageAvatar"] {
+    background-color: var(--accent-color) !important;
+    color: white !important;
+    font-size: 15px !important;
+}
+
+/* Muted micro-timestamps positioned near profile avatars */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) .msg-timestamp,
+[data-testid="stChatMessage"]:has(img[alt="assistant avatar"]) .msg-timestamp {
+    position: absolute !important;
+    left: 54px !important;
+    top: -18px !important;
+    font-size: 11px !important;
+    color: var(--secondary-text) !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) .msg-timestamp,
+[data-testid="stChatMessage"]:has(img[alt="user avatar"]) .msg-timestamp {
+    position: absolute !important;
+    right: 54px !important;
+    top: -18px !important;
+    font-size: 11px !important;
+    color: var(--secondary-text) !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+/* Style copy button inside assistant message */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) button,
+[data-testid="stChatMessage"]:has(img[alt="assistant avatar"]) button {
+    position: absolute !important;
+    right: -32px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--secondary-text) !important;
+    font-size: 16px !important;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, color 0.2s !important;
+    padding: 0 !important;
+    min-height: unset !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]):hover button,
+[data-testid="stChatMessage"]:has(img[alt="assistant avatar"]):hover button {
+    opacity: 1 !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) button:hover,
+[data-testid="stChatMessage"]:has(img[alt="assistant avatar"]) button:hover {
+    color: var(--accent-color) !important;
+    background: transparent !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) .msg-timestamp {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Dynamic slider colors override */
+.stSlider div[data-baseweb="slider"]>div {
+    background-color: transparent !important;
+}
+
+.stSlider div[data-baseweb="slider"] [role="slider"] {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* Welcome Dashboard */
+.welcome-container {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.welcome-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.welcome-subtitle {
+    font-size: 16px;
+    color: var(--secondary-text);
+    margin-bottom: 2rem;
+}
+
+.welcome-illustration {
+    font-size: 64px;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 2rem;
+}
+
+.feature-item {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.feature-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.feature-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.feature-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.feature-desc {
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+/* File Drag & Drop Box custom styles */
+[data-testid="stFileUploader"] {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    border: 1.5px dashed var(--border-color) !important;
+    background-color: var(--card-bg) !important;
+    border-radius: 12px !important;
+    padding: 16px 20px !important;
+    transition: border-color 0.2s;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--accent-color) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: var(--bg-color) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+}
+
+/* Premium File Card */
+.file-item-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+}
+
+.file-pdf-icon {
+    background-color: #EF4444;
+    color: white;
+    font-weight: 700;
+    font-size: 9px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+}
+
+.file-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.file-card-subtitle {
+    font-size: 10px;
+    color: var(--secondary-text);
+}
+
+.file-card-status {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: rgba(16, 163, 127, 0.2);
+    color: var(--accent-color);
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Style transparent action buttons under bubbles */
+.action-icon-button {
+    background: transparent !important;
+    border: none !important;
+    color: var(--secondary-text) !important;
+    font-size: 13px !important;
+    padding: 4px 8px !important;
+    cursor: pointer !important;
+    transition: color 0.2s !important;
+}
+
+.action-icon-button:hover {
+    color: var(--text-color) !important;
+}
+
+/* Streamlit buttons custom overrides */
+.stButton>button {
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    transition: all 0.2s ease-in-out !important;
+    font-size: 13px !important;
+}
+
+.stButton>button:hover {
+    border-color: var(--accent-color) !important;
+    color: var(--accent-color) !important;
+}
+
+.stButton>button[kind="primary"] {
+    background-color: var(--accent-color) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-weight: 600 !important;
+}
+
+.stButton>button[kind="primary"]:hover {
+    background-color: var(--accent-hover) !important;
+}
+
+/* Bottom Chat Input Container Overlay - Make outer wrappers completely layout-only and pass-through clicks */
+[data-testid="stBottom"],
+[data-testid="stBottom"]>div,
+.stChatFloatingInputContainer {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    /* Allow clicks to pass through the empty side spacing */
+}
+
+/* Style the actual chat input widget directly with the premium glassmorphism overlay */
+div[data-testid="stChatInput"] {
+    background-color: var(--input-overlay-bg) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 24px !important;
+    padding: 10px 18px !important;
+    max-width: 800px !important;
+    margin: 0 auto 24px auto !important;
+    box-shadow: var(--shadow) !important;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    pointer-events: auto !important;
+    /* Enable clicks inside the input widget */
+}
+
+div[data-testid="stChatInput"]:focus-within {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 1px var(--accent-color), var(--shadow) !important;
+    transform: translateY(-1px);
+}
+
+/* Make inner widget subcontainers completely borderless and background-less */
+div[data-testid="stChatInput"]>div,
+div[data-testid="stChatInput"]>div>div,
+[data-testid="stChatInput"] textarea {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+div[data-testid="stChatInput"] textarea {
+    color: var(--text-color) !important;
+    font-family: var(--font-family) !important;
+}
+
+/* Sidebar footer buttons container alignment - target 2-column blocks in footer */
+[data-testid="stSidebarUserContent"]>div:has(hr):last-of-type~div [data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-bottom: 8px !important;
+}
+
+[data-testid="stSidebarUserContent"]>div:has(hr):last-of-type~div [data-testid="stHorizontalBlock"]>[data-testid="column"] {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebarUserContent"]>div:has(hr):last-of-type~div [data-testid="stHorizontalBlock"] button {
+    width: 100% !important;
+}
+
+/* Loading animations */
+.thinking-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.thinking-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.thinking-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--secondary-text);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.thinking-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.thinking-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1.0);
+    }
+}
